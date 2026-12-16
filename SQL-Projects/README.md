@@ -1,87 +1,131 @@
-Employee Data Analysis Using SQL
+# Employee Management Database \| SQL Data Analysis Project
 
-Project Overview
+## Project Overview
 
-This project focuses on analyzing employee data using SQL. It demonstrates how SQL queries can be used to retrieve, filter, organize, manipulate, and analyze employee information to generate meaningful business insights.
+This project demonstrates SQL skills through an Employee Management
+Database built using MySQL. It creates and populates relational tables
+for employees and departments, then uses SQL queries to explore employee
+information, salaries, departmental performance, and reporting
+relationships.
 
-The project uses employee records containing details such as employee ID, name, age, gender, department, and salary. It also includes department manager information to demonstrate SQL JOIN operations.
+The project includes 30 analysis questions, progressing from basic data
+retrieval to advanced SQL concepts.
 
-Dataset Description
+## Database Structure
 
-Employee Table ("e")
+The database is named `employee_management` and contains two tables:
 
-Column| Description
-id| Unique employee ID
-name| Employee name
-age| Employee age
-gender| Employee gender
-dept| Employee department
-salary| Employee salary
+### 1. Departments
 
-Department Table ("dept_info")
+Stores department information.
 
-Column| Description
-dep| Department name
-manager| Department manager
+  Column              Description
+  ------------------- -----------------------------------------
+  `department_id`     Primary key identifying each department
+  `department_name`   Unique department name
+  `location`          Department location
 
-SQL Concepts Covered
+### 2. Employees
 
-This project demonstrates the following SQL concepts:
+Stores employee details and reporting relationships.
 
-1. CREATE TABLE – Creating employee and department tables.
-2. INSERT INTO – Inserting employee and department records.
-3. SELECT – Retrieving data from tables.
-4. WHERE – Filtering employees based on specific conditions.
-5. AND Operator – Applying multiple filtering conditions.
-6. CASE Statement – Categorizing employees based on salary levels.
-7. COUNT() – Counting employees in each department.
-8. GROUP BY – Grouping employees department-wise.
-9. ORDER BY – Sorting query results.
-10. AVG() – Calculating average department salaries.
-11. HAVING – Filtering grouped results.
-12. Subqueries – Identifying employees earning above average salary.
-13. INNER JOIN – Combining employee and department information.
-14. UNION – Combining results from multiple queries.
-15. SUM() – Calculating total salary expenses.
-16. LIMIT – Restricting query output.
+  -----------------------------------------------------------------------
+  Column                              Description
+  ----------------------------------- -----------------------------------
+  `employee_id`                       Primary key identifying each
+                                      employee
 
-Business Questions Solved
+  `employee_name`                     Employee name
 
-The project answers the following questions:
+  `age`                               Employee age
 
-- Find employees whose age is below 26.
-- Identify HR employees earning more than 25,000.
-- Categorize employees into salary levels using CASE statements.
-- Count the total number of employees in each department.
-- Find departments having an average salary greater than 30,000.
-- Identify employees earning above the overall average salary.
-- Combine employee and department manager information using JOIN.
-- Retrieve employees working in HR and IT departments using UNION.
-- Find the top 3 highest-paid employees.
-- Calculate total salary expenditure for each department and sort the results.
+  `gender`                            Employee gender
 
-Key Learning Outcomes
+  `salary`                            Employee salary
 
-Through this project, I practiced:
+  `joining_date`                      Employee joining date
 
-- Writing structured SQL queries.
-- Applying filtering and sorting conditions.
-- Performing aggregate calculations.
-- Working with multiple tables using JOIN.
-- Using subqueries for analytical comparisons.
-- Generating department-wise employee insights.
-- Solving practical data analysis problems using SQL.
+  `department_id`                     Foreign key referencing
+                                      `Departments`
 
-Tools & Technologies
+  `manager_id`                        Self-referencing foreign key to the
+                                      employee's manager
 
-- SQL
-- Relational Database Concepts
-- SQL Querying and Data Analysis
+  `email`                             Unique employee email address
+  -----------------------------------------------------------------------
 
-Conclusion
+The sample dataset contains 4 departments and 12 employees.
 
-This project demonstrates my practical understanding of SQL fundamentals and intermediate-level querying techniques. It helped me strengthen my ability to work with structured datasets and extract meaningful information using SQL.
+## SQL Concepts Covered
 
-Author: Harsh Yadav
-Domain: Data Analytics
-Project: Employee Data Analysis Using SQL
+The 30 queries demonstrate:
+
+-   `SELECT` and column selection
+-   Filtering with `WHERE`
+-   Comparison operators and `BETWEEN`
+-   `IN`, `LIKE`, and `IS NOT NULL`
+-   Sorting with `ORDER BY` and limiting results with `LIMIT`
+-   Aggregate functions: `COUNT()`, `SUM()`, `MIN()`, `MAX()`, and
+    `AVG()`
+-   Grouping with `GROUP BY` and filtering groups with `HAVING`
+-   Logical operators: `AND` and `OR`
+-   `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, and `SELF JOIN`
+-   Combining results with `UNION` and `UNION ALL`
+-   Subqueries
+-   Conditional logic with `CASE`
+-   String functions: `UPPER()` and `SUBSTRING_INDEX()`
+-   Date calculations with `DATEDIFF()` and `CURDATE()`
+-   Window functions: `RANK()` and `DENSE_RANK()`
+-   Common Table Expressions (CTEs) using `WITH`
+-   Optional data modification examples using `UPDATE` and `DELETE`
+
+## Business Questions Explored
+
+Examples of questions answered by the SQL queries include:
+
+1.  How many employees are in the company?
+2.  Which employees earn more than a specified salary?
+3.  What are the minimum, maximum, and average salaries?
+4.  What is the total salary expense?
+5.  How many employees work in each department?
+6.  Which departments have an average salary above 60,000?
+7.  Who are the five highest-paid employees?
+8.  How can employees be matched with their department names?
+9.  Who reports to each manager?
+10. Who is the highest-paid employee in each department?
+
+## Tools and Technologies
+
+-   **Database:** MySQL
+-   **Language:** SQL
+-   **Project format:** `.sql` script
+
+## How to Run the Project
+
+1.  Install and open MySQL Workbench or another MySQL-compatible SQL
+    client.
+2.  Open the project `.sql` file.
+3.  Execute the script to create the database, tables, and sample
+    records.
+4.  Run the analysis queries to explore the data.
+5.  Review the result grids to understand the outputs.
+
+**Note:** The script uses MySQL-specific syntax such as
+`CREATE DATABASE IF NOT EXISTS`, `LIMIT`, `SUBSTRING_INDEX()`, and
+`CURDATE()`.
+
+The `UPDATE` and `DELETE` examples are commented out in the script. They
+are optional practice statements; run them only after completing the
+analysis queries. They modify or remove sample records.
+
+## Project Objective
+
+The objective of this project is to practise SQL from foundational
+querying through advanced analysis techniques and demonstrate how
+relational data can be queried to answer common employee and business
+questions.
+
+------------------------------------------------------------------------
+
+**Created as part of my Data Analyst portfolio to demonstrate practical
+SQL querying and data analysis skills.**
